@@ -1,0 +1,12 @@
+{
+    "user": {
+        "username": "douglas",
+        "password": "123456"
+    },
+
+    "transfer": {
+        "from": "douglas",
+        "to": "michelle",
+        "value": 0.01
+    }
+}

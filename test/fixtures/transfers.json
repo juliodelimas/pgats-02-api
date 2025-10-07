@@ -1,0 +1,13 @@
+{
+    "request": {
+        "from": "douglas",
+        "to": "michelle",
+        "value": 100
+    },
+
+    "response": {
+        "from": "douglas",
+        "to": "michelle",
+        "value": 100
+    }
+}
