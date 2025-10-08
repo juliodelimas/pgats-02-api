@@ -11,19 +11,19 @@ describe("Transferências", () => {
   });
 
   describe("POST /transfers", () => {
-    it("Realizar transferência com sucesso", async () => { 
-      const bodyRegister = { ...postUsersRegister };     
+    it("1 Realizar transferência com sucesso", async () => {
+      const bodyRegister = { ...postUsersRegister };
       const bodyTransfer = { ...postTransfer };
-      
+
       const res = await request("http://localhost:3000")
         .post("/transfers")
         .set("Content-Type", "application/json")
         .set("Authorization", `Bearer ${token}`)
         .send({
-                'from': bodyTransfer.from,
-                'to': bodyTransfer.to,
-                'value': bodyTransfer.value
-              });
+          'from': bodyTransfer.from,
+          'to': bodyTransfer.to,
+          'value': bodyTransfer.value
+        });
 
       expect(res.status).to.equal(201);
       expect(res.body.from).to.equal(bodyTransfer.from);
@@ -32,35 +32,63 @@ describe("Transferências", () => {
       expect(res.body.date).to.not.be.empty;
     });
 
-    it("Realizar transferência para usuário inexistente", async () => { 
-      const bodyRegister = { ...postUsersRegister };     
+    it("2 Realizar transferência para usuário inexistente", async () => {
+      const bodyRegister = { ...postUsersRegister };
       const bodyTransfer = { ...postTransfer };
       bodyTransfer.to = `${bodyTransfer.to}xpto`;
-      
+
       const res = await request("http://localhost:3000")
         .post("/transfers")
         .set("Content-Type", "application/json")
         .set("Authorization", `Bearer ${token}`)
         .send({
-                'from': bodyTransfer.from,
-                'to': bodyTransfer.to,
-                'value': bodyTransfer.value
-              });
+          'from': bodyTransfer.from,
+          'to': bodyTransfer.to,
+          'value': bodyTransfer.value
+        });
 
       expect(res.status).to.equal(400);
       expect(res.body).to.have.property("error", "Usuário remetente ou destinatário não encontrado");
     });
+    it("3 Realizar transferência para Token não fornecido ou inválido", async () => {
+      const bodyRegister = { ...postUsersRegister };
+      const bodyTransfer = { ...postTransfer };
+      bodyTransfer.to = `${bodyTransfer.to}xpto`;
+
+      const res = await request("http://localhost:3000")
+        .post("/transfers")
+        .set("Content-Type", "application/json")
+        .set("Authorization", `TokenInvalido`)
+        .send({
+          'from': bodyTransfer.from,
+          'to': bodyTransfer.to,
+          'value': bodyTransfer.value
+        });
+
+      expect(res.status).to.equal(401);
+      expect(res.body).to.have.property("message", "Token não fornecido.");
+    });
   });
 
   describe("GET /transfers", () => {
-    it("Listar transferência com sucesso", async () => { 
-      const bodyRegister = { ...postUsersRegister };     
-      
+    it("4 Listar transferência com sucesso", async () => {
+      const bodyRegister = { ...postUsersRegister };
+
       const res = await request("http://localhost:3000")
         .get("/transfers")
         .set("Authorization", `Bearer ${token}`)
 
       expect(res.status).to.equal(200);
+      expect(res.body).to.not.be.empty;
+    });
+    it("5 Listar transferência com Token não fornecido ou inválido", async () => {
+      const bodyRegister = { ...postUsersRegister };
+
+      const res = await request("http://localhost:3000")
+        .get("/transfers")
+        .set("Authorization", 'TokenInvalido')
+
+      expect(res.status).to.equal(401);
       expect(res.body).to.not.be.empty;
     });
   });
