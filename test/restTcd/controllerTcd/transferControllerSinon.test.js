@@ -2,6 +2,7 @@ const sinon = require('sinon');
 const chai = require('chai');
 const expect = chai.expect;
 
+//testando github actions
 describe('Exemplos básicos de uso do Sinon com status do Swagger', function() {
 	afterEach(() => sinon.restore());
 
