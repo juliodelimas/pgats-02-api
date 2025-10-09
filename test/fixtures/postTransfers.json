@@ -1,0 +1,32 @@
+{
+  "sucesso": {
+    "from": "julio",
+    "to": "priscila",
+    "value": 10.00
+  },
+  "destinatario-inexistente": {
+    "from": "julio",
+    "to": "raiam",
+    "value": 10.00
+  },
+   "remetente-inexistente": {
+    "from": "raiam",
+    "to": "julio",
+    "value": 10.00
+  },
+   "saldo-insuficiente": {
+    "from": "priscila",
+    "to": "julio",
+    "value": 5000000.00
+  },
+   "acima-5000-nao-favorecido": {
+    "from": "priscila",
+    "to": "vitor",
+    "value": 5000.01
+  },
+   "acima-5000-favorecido": {
+    "from": "priscila",
+    "to": "julio",
+    "value": 5000.01
+  }
+}
