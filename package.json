@@ -24,11 +24,11 @@
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
-    "chai": "4.5.0",
+    "chai": "^4.5.0",
     "chai-exclude": "^2.1.1",
     "dotenv": "^17.2.2",
     "jsonwebtoken": "^9.0.2",
-    "mocha": "^11.7.1",
+    "mocha": "^11.7.4",
     "mochawesome": "^7.1.3",
     "sinon": "^21.0.0",
     "supertest": "^7.1.4"
