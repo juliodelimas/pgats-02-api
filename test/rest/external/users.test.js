@@ -1,7 +1,7 @@
 const request = require('supertest');
 const { expect } = require('chai');
 
-describe('Login', () =>{
+describe('Users', () =>{
     describe('GET /users', () => {
         it('Deve retornar 200 com lista de usuarios', async () =>{            
             const resposta = await request('http://localhost:3000')
