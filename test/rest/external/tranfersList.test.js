@@ -1,16 +1,18 @@
 const request = require('supertest');
 const { expect } = require('chai');
 
+let token;
+
 describe('Tranfers List', () =>{
-    describe('GET /transfers', () => {
+    describe('POST /transfers', () => {
             before(async () => {
                 const login = require('../fixture/requisicoes/login/login.json');
     
-                const respostaLogin = await request(process.env.BASE_URL_REST)
+                const respostaLogin = await request('http://localhost:3000')
                     .post('/users/login')
                     .send(login);
     
-                token = respostaLogin.body.token;
+               token = respostaLogin.body.token;
             });
         it('Deve retornar 200 com lista de transferencia', async () =>{            
             const resposta = await request('http://localhost:3000')
