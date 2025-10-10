@@ -1,0 +1,20 @@
+[
+    {
+        "nomeDoTeste": "Usuario com password invalido",
+        "postLogin": {
+            "username": "julio",
+            "password": "12345678"
+        },
+        "statusCode": 400,
+        "mensagemEsperada": "Usuário ou senha inválidos"
+    },
+    {
+        "nomeDoTeste": "Usuario com username invalido",
+        "postLogin": {
+            "username": "UsuarioInvalido",
+            "password": "123456"
+        },
+        "statusCode": 400,
+        "mensagemEsperada": "Usuário ou senha inválidos"
+    }
+]
