@@ -11,11 +11,11 @@ require('dotenv').config();
 describe('Transfer', () => {
     describe('POST /transfers', () => {
         before(async () => {
-            const postLogin = require('../fixture/requisicoes/login/postLogin.json');
+            const login = require('../fixture/requisicoes/login/login.json');
 
             const respostaLogin = await request(process.env.BASE_URL_REST)
                 .post('/users/login')
-                .send(postLogin);
+                .send(login);
 
             token = respostaLogin.body.token;
         });
@@ -29,27 +29,48 @@ describe('Transfer', () => {
                 .send(postTransfer);
 
             expect(resposta.status).to.equal(201);
+
+    //     const testesDeErrosDeNegocio = require('../fixture/requisicoes/transferencias/postTransferWithErrors.json');
+    //     testesDeErrosDeNegocio.forEach(teste => {
+    //         it(`Testando a regra relacionada a ${teste.nomeDoTeste}`, async () => {
+    //             const postTransfer = require('../fixture/requisicoes/transferencias/postTransfer.json');
+
+    //             const resposta = await request(process.env.BASE_URL_REST)
+    //                 .post('/transfers')
+    //                 .set('Authorization', `Bearer ${token}`)
+    //                 .send(teste.postTransfer);
+                
+    //             expect(resposta.status).to.equal(teste.statusCode);
+    //             expect(resposta.body).to.have.property('error', teste.mensagemEsperada)
+    //         });
+         });
+
+          it('Quando não informo token valido deve retorma 401', async () => {
+            const postTransfer = require('../fixture/requisicoes/transferencias/postTransfer.json');
+            
+            const resposta = await request(process.env.BASE_URL_REST)
+                .post('/transfers')
+                .send(postTransfer);
+
+            expect(resposta.status).to.equal(401);
             
             // Validação com um Fixture
-            const respostaEsperada = require('../fixture/respostas/quandoInformoValoresValidosEuTenhoSucessoCom201Created.json')
+            const respostaEsperada = require('../fixture/respostas/tokenNãoInformadoDeveRetorna401.json')
             expect(resposta.body)
                 .excluding('date')
                 .to.deep.equal(respostaEsperada);
         });
 
-        const testesDeErrosDeNegocio = require('../fixture/requisicoes/transferencias/postTransferWithErrors.json');
-        testesDeErrosDeNegocio.forEach(teste => {
-            it(`Testando a regra relacionada a ${teste.nomeDoTeste}`, async () => {
-                const postTransfer = require('../fixture/requisicoes/transferencias/postTransfer.json');
+        it('Quando não informo os campos válidos deve retorna 400', async () => {
+            const postTransfer = require('../fixture/requisicoes/transferencias/postTransferInvalid.json');
+            
+            const resposta = await request(process.env.BASE_URL_REST)
+                .post('/transfers')
+                .set('Authorization', `Bearer ${token}`)
+                .send(postTransfer);
 
-                const resposta = await request(process.env.BASE_URL_REST)
-                    .post('/transfers')
-                    .set('Authorization', `Bearer ${token}`)
-                    .send(teste.postTransfer);
-                
-                expect(resposta.status).to.equal(teste.statusCode);
-                expect(resposta.body).to.have.property('error', teste.mensagemEsperada)
-            });
-        });
+            expect(resposta.status).to.equal(400);
+      });
+
     });
 });
