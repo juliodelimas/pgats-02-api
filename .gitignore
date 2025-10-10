@@ -3,3 +3,5 @@ mochawesome-report/
 .env
 .DS_Store
 E2E/.DS_Store
+reports/
+run-all-k6-with-reports.sh
