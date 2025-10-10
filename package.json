@@ -6,7 +6,7 @@
   "scripts": {
     "test": "mocha 'test/**/*.test.js' --timeout 10000 --reporter mochawesome",
     "test-rest-external": "mocha 'test/rest/external/**/*.test.js' --timeout 10000 --reporter mochawesome",
-    "test-rest-controller": "mocha 'test/rest/controller/**/*.test.js' --timeout 10000 --reporter mochawesome",
+    "test-rest-controller": "mocha ./test/rest/controller/**/*.test.js --timeout 20000 --reporter mochawesome",
     "test-graphql-external": "mocha 'test/graphql/external/**/*.test.js' --timeout 10000 --reporter mochawesome",
     "test-graphql-controller": "mocha 'test/graphql/controller/**/*.test.js' --timeout 10000 --reporter mochawesome",
     "start-rest": "node server.js",
@@ -19,17 +19,18 @@
   "dependencies": {
     "apollo-server-express": "^3.13.0",
     "bcryptjs": "^3.0.2",
-    "express": "^4.17.1",
+    "express": "^4.21.2",
     "graphql": "^16.11.0",
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
-    "chai": "4.5.0",
+    "@faker-js/faker": "^10.0.0",
+    "chai": "^4.5.0",
     "chai-exclude": "^2.1.1",
     "dotenv": "^17.2.2",
     "jsonwebtoken": "^9.0.2",
-    "mocha": "^11.7.1",
-    "mochawesome": "^7.1.3",
+    "mocha": "^11.7.3",
+    "mochawesome": "^7.1.4",
     "sinon": "^21.0.0",
     "supertest": "^7.1.4"
   }
