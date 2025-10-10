@@ -11,7 +11,7 @@ describe("Transferências", () => {
   });
 
   describe("POST /transfers", () => {
-    it("1 Realizar transferência com sucesso", async () => {
+    it("6) Realizar transferência com sucesso", async () => {
       const bodyRegister = { ...postUsersRegister };
       const bodyTransfer = { ...postTransfer };
 
@@ -32,7 +32,7 @@ describe("Transferências", () => {
       expect(res.body.date).to.not.be.empty;
     });
 
-    it("2 Realizar transferência para usuário inexistente", async () => {
+    it("7) Realizar transferência para usuário inexistente", async () => {
       const bodyRegister = { ...postUsersRegister };
       const bodyTransfer = { ...postTransfer };
       bodyTransfer.to = `${bodyTransfer.to}xpto`;
@@ -50,7 +50,7 @@ describe("Transferências", () => {
       expect(res.status).to.equal(400);
       expect(res.body).to.have.property("error", "Usuário remetente ou destinatário não encontrado");
     });
-    it("3 Realizar transferência para Token não fornecido ou inválido", async () => {
+    it("8) Realizar transferência para Token não fornecido ou inválido", async () => {
       const bodyRegister = { ...postUsersRegister };
       const bodyTransfer = { ...postTransfer };
       bodyTransfer.to = `${bodyTransfer.to}xpto`;
@@ -71,7 +71,7 @@ describe("Transferências", () => {
   });
 
   describe("GET /transfers", () => {
-    it("4 Listar transferência com sucesso", async () => {
+    it("9) Listar transferência com sucesso", async () => {
       const bodyRegister = { ...postUsersRegister };
 
       const res = await request("http://localhost:3000")
@@ -81,7 +81,7 @@ describe("Transferências", () => {
       expect(res.status).to.equal(200);
       expect(res.body).to.not.be.empty;
     });
-    it("5 Listar transferência com Token não fornecido ou inválido", async () => {
+    it("10) Listar transferência com Token não fornecido ou inválido", async () => {
       const bodyRegister = { ...postUsersRegister };
 
       const res = await request("http://localhost:3000")

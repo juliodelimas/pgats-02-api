@@ -10,7 +10,7 @@ describe("Login", () => {
   });
 
   describe("POST /users/register", () => {
-    it("Registrar novo usuário com sucesso", async () => {
+    it("1) Registrar novo usuário com sucesso", async () => {
       const bodyRegister = { ...postUsersRegister };
       const random = Math.floor(Math.random() * 100000);
       bodyRegister.username = `${bodyRegister.username}${random}`;
@@ -26,7 +26,7 @@ describe("Login", () => {
       expect(res.body.saldo).to.equal(10000);
     });
 
-    it("Erro ao registrar usuário já existente", async () => {
+    it("2) Erro ao registrar usuário já existente", async () => {
       const bodyRegister = { ...postUsersRegister };
 
       const res = await request("http://localhost:3000")
@@ -40,7 +40,7 @@ describe("Login", () => {
   });
 
   describe("POST /users/login", () => {
-    it("Logar com sucesso", async () => {
+    it("3) Logar com sucesso", async () => {
       const bodyRegister = { ...postUsersRegister };
       const res = await request("http://localhost:3000")
         .post("/users/login")
@@ -54,7 +54,7 @@ describe("Login", () => {
       expect(res.body.token).to.not.be.empty;
     });
 
-    it("Logar com usuario não cadastrado", async () => {
+    it("4) Logar com usuario não cadastrado", async () => {
       const bodyRegister = { ...postUsersRegister };
       bodyRegister.username = `${bodyRegister.username}xpto`;
 
@@ -68,7 +68,7 @@ describe("Login", () => {
   });
 
   describe("GET /users", () => {
-    it("Listar usuários com sucesso", async () => {
+    it("5) Listar usuários com sucesso", async () => {
       const res = await request("http://localhost:3000")
         .get("/users")
         .set("Authorization", `Bearer ${token}`);
