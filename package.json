@@ -9,7 +9,7 @@
     "k6:postTransfers": "K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/postTransfers-report.html k6 run ./E2E/test/k6performance/postTransfers.test.js",
     "k6:postUsersLogin": "K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/postUsersLogin-report.html k6 run ./E2E/test/k6performance/postUsersLogin.test.js",
     "k6:postUsersRegister": "K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/postUsersRegister-report.html k6 run ./E2E/test/k6performance/postUsersRegister.test.js",
-    "k6:all": "bash run-all-k6-with-reports.sh",
+    "test:k6": "bash run-all-k6-with-reports.sh",
     "test": "mocha 'E2E/**/*.test.js' --exclude 'E2E/test/k6performance/**' --timeout 10000 --reporter mochawesome",
     "test-rest-external": "mocha 'test/rest/external/**/*.test.js' --timeout 10000 --reporter mochawesome",
     "test-rest-controller": "mocha 'test/rest/controller/**/*.test.js' --timeout 10000 --reporter mochawesome",
